@@ -1,4 +1,4 @@
-# 🍔 Cravix - Food Delivery Web Application
+#  Cravix - Food Delivery Web Application
 
 Cravix is a Java Full Stack Food Delivery Web Application developed using Java Servlets, JSP, JDBC, and MySQL. The application allows users to browse restaurant collections, view menus, add items to the cart, and place orders.
 
