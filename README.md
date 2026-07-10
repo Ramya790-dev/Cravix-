@@ -65,6 +65,11 @@ Cravix
 
 MySQL Database: **cravix**
 
+## 🎥 Project Demo
+
+▶️ Watch the demo here:
+https://drive.google.com/file/d/1JvC1QTQOvh_uchiI0ar18OqdenviNuVg/view?usp=drivesdk
+
 ## Developed By
 
 Ramya B
