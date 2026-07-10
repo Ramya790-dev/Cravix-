@@ -69,10 +69,8 @@ public class PlaceOrderServlet extends HttpServlet {
         }
 
         int userId = user.getUserId();
+        
 
-        // ===========================
-        // Fetch Cart Items
-        // ===========================
 
         List<CartItem> cartItems =
                 cartItemDAO.getCartItemsWithDetails(userId);
@@ -82,10 +80,7 @@ public class PlaceOrderServlet extends HttpServlet {
             return;
         }
 
-        // ===========================
-        // Calculate Cart Total
-        // ===========================
-
+        
         double cartTotal = 0;
 
         for (CartItem item : cartItems) {
@@ -100,10 +95,7 @@ public class PlaceOrderServlet extends HttpServlet {
             finalTotal = Double.parseDouble(amountParam);
         } else {
             finalTotal = cartTotal;
-        }        // ===========================
-        // Redeem Coins
-        // ===========================
-
+        }       
         int availableCoins = userDAO.getCoins(userId);
 
         String redeem = request.getParameter("redeemCoins");
@@ -119,9 +111,7 @@ public class PlaceOrderServlet extends HttpServlet {
             availableCoins -= 100;
         }
 
-        // ===========================
-        // Checkout Details
-        // ===========================
+        
 
         String address = request.getParameter("address");
         String paymentMode = request.getParameter("paymentMode");
@@ -144,9 +134,6 @@ public class PlaceOrderServlet extends HttpServlet {
                             .toUpperCase();
         }
 
-        // ===========================
-        // Create Order
-        // ===========================
 
         Order order = new Order();
 
@@ -158,13 +145,9 @@ public class PlaceOrderServlet extends HttpServlet {
         order.setDeliveryAddress(address);
 
         int orderId = orderDAO.addOrder(order);
-
-        System.out.println("Generated Order ID : " + orderId);
-
+       
         if (orderId <= 0) {
-
             response.sendRedirect("ViewCartServlet?error=checkoutFailed");
-
             return;
         }
         Payment payment = new Payment();
@@ -202,10 +185,7 @@ public class PlaceOrderServlet extends HttpServlet {
             orderItemDAO.addOrderItem(orderItem);
         }
 
-        // ===========================
-        // Reward Coins
-        // ===========================
-
+       
         int earnedCoins = 0;
 
         if (cartTotal >= 100 && cartTotal < 300) {
@@ -229,33 +209,10 @@ public class PlaceOrderServlet extends HttpServlet {
 
         session.setAttribute("loggedUser", user);
 
-        // ===========================
-        // Clear Cart
-        // ===========================
-
+       
         cartDAO.clearCart(userId);
 
-        // ===========================
-        // Send Data to JSP
-        // ===========================
-
-        request.setAttribute("orderId", "CRV-ORD-" + orderId);
-
-        request.setAttribute("earnedCoins", earnedCoins);
-
-        request.setAttribute("coinBalance", availableCoins);
-
-        request.setAttribute("finalAmount", finalTotal);
-
-        request.setAttribute("paymentMethod", paymentMode);
-
-        request.setAttribute("transactionId", transactionId);
-
-        request.setAttribute("paymentStatus",payment.getPaymentStatus());
-
-        request.getRequestDispatcher(
-                "/WEB-INF/views/orderConfirmation.jsp")
-                .forward(request, response);
+        response.sendRedirect("OrderHistoryServlet");
     }
     
 }

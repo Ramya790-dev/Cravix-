@@ -243,6 +243,7 @@ nav{
         if(orderList != null && !orderList.isEmpty()) {
             for(Order order : orderList) {
     %>
+    
     <div class="order-card">
         <div class="order-info">
             <h3>Order #<%= order.getOrderId() %></h3>

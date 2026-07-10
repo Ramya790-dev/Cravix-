@@ -51,4 +51,18 @@ public class Order {
 
     public LocalDateTime getOrderDate() { return orderDate; }
     public void setOrderDate(LocalDateTime orderDate) { this.orderDate = orderDate; }
+
+@Override
+public String toString() {
+    return "Order{" +
+            "orderId=" + orderId +
+            ", userId=" + userId +
+            ", restaurantId=" + restaurantId +
+            ", totalAmount=" + totalAmount +
+            ", status='" + status + '\'' +
+            ", paymentMode='" + paymentMode + '\'' +
+            ", orderDate=" + orderDate +
+            ", deliveryAddress='" + deliveryAddress + '\'' +
+            '}';
+}
 }

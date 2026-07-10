@@ -40,8 +40,13 @@ public class OrderHistoryServlet extends HttpServlet {
         }
 
         List<Order> orderList = orderDAO.getOrdersByUserId(user.getUserId());
-        request.setAttribute("orderList", orderList);
 
+        
+        for (Order order : orderList) {
+            System.out.println("Order ID : " + order.getOrderId());
+        }
+        request.setAttribute("orderList", orderList);
+        System.out.println("Request Attribute = " + request.getAttribute("orderList"));
         request.getRequestDispatcher("/WEB-INF/views/orderHistory.jsp").forward(request, response);
     }
     

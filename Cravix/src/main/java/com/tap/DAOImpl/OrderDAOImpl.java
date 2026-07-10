@@ -41,6 +41,7 @@ public class OrderDAOImpl implements OrderDAO {
 	        pstmt.setString(5, order.getPaymentMode());
 
 	        int res = pstmt.executeUpdate();
+	        System.out.println("Rows Inserted = " + res);
 
 	        System.out.println("Rows Inserted : " + res);
 
