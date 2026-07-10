@@ -11,7 +11,7 @@ public class Order {
     private String paymentMode;
     private String deliveryAddress;
     private LocalDateTime orderDate;
-    private int restaurantId;
+    private String restaurantName;
     
     public Order() {}
 
@@ -24,12 +24,12 @@ public class Order {
         this.orderDate = orderDate;
     }
     
-    public int getRestaurantId() {
-        return restaurantId;
+    public String getRestaurantName() {
+        return restaurantName;
     }
 
-    public void setRestaurantId(int restaurantId) {
-        this.restaurantId = restaurantId;
+    public void setRestaurantName(String restaurantName) {
+        this.restaurantName = restaurantName;
     }
     public int getOrderId() { return orderId; }
     public void setOrderId(int orderId) { this.orderId = orderId; }
@@ -57,7 +57,7 @@ public String toString() {
     return "Order{" +
             "orderId=" + orderId +
             ", userId=" + userId +
-            ", restaurantId=" + restaurantId +
+            ", restaurantName=" + restaurantName +
             ", totalAmount=" + totalAmount +
             ", status='" + status + '\'' +
             ", paymentMode='" + paymentMode + '\'' +

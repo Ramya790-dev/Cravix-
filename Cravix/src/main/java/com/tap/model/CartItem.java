@@ -107,4 +107,9 @@ public class CartItem {
 	public void setRestaurantId(int restaurantId) {
 		this.restaurantId = restaurantId;
 	}
+
+	public String getRestaurantName() {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

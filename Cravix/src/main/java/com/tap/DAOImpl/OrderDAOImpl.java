@@ -15,9 +15,14 @@ import com.tap.util.DBConnection;
 public class OrderDAOImpl implements OrderDAO {
 
 	private static final String GET_ORDERS_BY_USER =
-		    "SELECT * FROM OrderTable WHERE UserID = ? ORDER BY OrderDate DESC";
+			"SELECT o.*, r.Name AS RestaurantName " +
+			"FROM OrderTable o " +
+			"JOIN Restaurant r ON o.RestaurantID = r.RestaurantID " +
+			"WHERE o.UserID = ? " +
+			"ORDER BY o.OrderDate DESC";
 	private static final String ADD_ORDER =
-			"INSERT INTO OrderTable(UserID, RestaurantID, TotalAmount, Status, PaymentMethod) VALUES (?, ?, ?, ?, ?)";
+		    "INSERT INTO OrderTable(UserID, RestaurantID, TotalAmount, Status, PaymentMethod, DeliveryAddress) "
+		    		  + "VALUES (?, ?, ?, ?, ?, ?)";
 	@Override
 	public int addOrder(Order order) {
 
@@ -27,19 +32,15 @@ public class OrderDAOImpl implements OrderDAO {
 	         PreparedStatement pstmt =
 	                 con.prepareStatement(ADD_ORDER, Statement.RETURN_GENERATED_KEYS)) {
 
-	        System.out.println("===== ADD ORDER =====");
-	        System.out.println("UserID        : " + order.getUserId());
-	        System.out.println("RestaurantID  : " + order.getRestaurantId());
-	        System.out.println("TotalAmount   : " + order.getTotalAmount());
-	        System.out.println("Status        : " + order.getStatus());
-	        System.out.println("PaymentMethod : " + order.getPaymentMode());
+	      
 
 	        pstmt.setInt(1, order.getUserId());
-	        pstmt.setInt(2, order.getRestaurantId());
+	        pstmt.setString(2, order.getRestaurantName());
 	        pstmt.setDouble(3, order.getTotalAmount());
 	        pstmt.setString(4, order.getStatus());
 	        pstmt.setString(5, order.getPaymentMode());
-
+	        pstmt.setString(6, order.getDeliveryAddress());
+	        
 	        int res = pstmt.executeUpdate();
 	        System.out.println("Rows Inserted = " + res);
 
@@ -80,10 +81,11 @@ public class OrderDAOImpl implements OrderDAO {
 
             	    order.setOrderId(rs.getInt("OrderID"));
             	    order.setUserId(rs.getInt("UserID"));
-            	    order.setRestaurantId(rs.getInt("RestaurantID"));
+            	    order.setRestaurantName(rs.getString("RestaurantName"));            	    
             	    order.setTotalAmount(rs.getDouble("TotalAmount"));
             	    order.setStatus(rs.getString("Status"));
             	    order.setPaymentMode(rs.getString("PaymentMethod"));
+            	    
 
             	    if (rs.getTimestamp("OrderDate") != null) {
             	        order.setOrderDate(rs.getTimestamp("OrderDate").toLocalDateTime());

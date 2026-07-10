@@ -93,12 +93,12 @@ nav{
     width:100%;
 }
 
-    .container {
-        flex: 1;
-        width: 90%;
-        max-width: 1000px;
-        margin: 40px auto;
-    }
+    .container{
+    width:90%;
+    max-width:1100px;
+    margin:40px auto;
+}
+}
 
     .heading {
         text-align: center;
@@ -110,22 +110,19 @@ nav{
         font-size: 34px;
     }
 
-    .order-card {
-        background: white;
-        border-radius: 12px;
-        padding: 25px;
-        margin-bottom: 20px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 15px;
-    }
+  .order-card{
+    background:#fff;
+    border-radius:15px;
+    padding:25px 30px;
+    margin-bottom:25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
 
     .order-info {
-        flex: 2;
-        min-width: 250px;
+        flex: 1;
     }
 
     .order-info h3 {
@@ -134,18 +131,29 @@ nav{
         font-size: 20px;
     }
 
-    .order-info p {
-        color: #666;
-        font-size: 15px;
-        margin-bottom: 3px;
-    }
+    .order-info p{
+    margin:10px 0;
+    color:#555;
+    line-height:1.6;
+}
 
-    .order-status {
-        flex: 1;
-        text-align: right;
-        min-width: 150px;
-    }
+    .order-status{
+    width:220px;
+    text-align:right;
+}
+@media(max-width:768px){
 
+.order-card{
+    flex-direction:column;
+}
+
+.order-status{
+    width:100%;
+    text-align:left;
+    margin-top:20px;
+}
+
+}
     .status-badge {
         display: inline-block;
         padding: 6px 12px;
@@ -244,15 +252,67 @@ nav{
             for(Order order : orderList) {
     %>
     
-    <div class="order-card">
-        <div class="order-info">
-            <h3>Order #<%= order.getOrderId() %></h3>
-            <p><strong>Date:</strong> <%= order.getOrderDate() %></p>
-            <p><strong>Payment:</strong> <%= order.getPaymentMode() %></p>
-            <p><strong>Address:</strong> <%= order.getDeliveryAddress() != null ? order.getDeliveryAddress() : "Standard Address" %></p>
-        </div>
-        
-        <div class="order-status">
+<div class="order-card">
+
+    <div class="order-info">
+
+        <h3>
+            🍽️ <%=order.getRestaurantName()%>
+        </h3>
+
+        <p>
+            <strong>Order ID:</strong>
+            #<%=order.getOrderId()%>
+        </p>
+
+        <p>
+            <strong>Date:</strong>
+            <%= order.getOrderDate() != null
+                ? order.getOrderDate().format(
+                    java.time.format.DateTimeFormatter.ofPattern("dd MMM yyyy, hh:mm a"))
+                : "-" %>
+        </p>
+
+        <p>
+            <strong>Payment Method:</strong>
+            <%= order.getPaymentMode() %>
+        </p>
+
+        <p>
+            <strong>Payment Status:</strong>
+
+            <%
+                if ("Cash On Delivery".equalsIgnoreCase(order.getPaymentMode())) {
+            %>
+
+            <span style="background:#fff3cd;color:#856404;padding:4px 12px;border-radius:20px;font-weight:bold;">
+                🟡 Pending (COD)
+            </span>
+
+            <%
+                } else {
+            %>
+
+            <span style="background:#d4edda;color:#155724;padding:4px 12px;border-radius:20px;font-weight:bold;">
+                🟢 Paid
+            </span>
+
+            <%
+                }
+            %>
+
+        </p>
+
+        <p>
+            <strong>Delivery Address:</strong><br>
+            <%= order.getDeliveryAddress() != null
+                ? order.getDeliveryAddress()
+                : "Not Available" %>
+        </p>
+
+    </div>
+
+    <div class="order-status">
             <% String status = order.getStatus();
                String badgeClass = "status-pending";
                if("Delivered".equalsIgnoreCase(status)) badgeClass = "status-delivered";

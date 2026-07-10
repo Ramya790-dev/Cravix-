@@ -1,20 +1,11 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 
-<%@ page import="java.util.List"%>
-<%@ page import="com.tap.model.Order"%>
-
-<%
-List<Order> orderList = (List<Order>) request.getAttribute("orderList");
-%>
-
 <!DOCTYPE html>
 <html>
 <head>
-
 <meta charset="UTF-8">
-
-<title>Cravix | Order History</title>
+<title>Cravix | Order Confirmation</title>
 
 <link rel="icon"
       type="image/png"
@@ -31,280 +22,202 @@ List<Order> orderList = (List<Order>) request.getAttribute("orderList");
 
 body{
     background:#f5f5f5;
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
 }
-
-/* ================= HEADER ================= */
+/* ================= NAVBAR ================= */
 
 header{
-    background:#ff6b00;
-    color:white;
-    padding:15px 60px;
+    width:100%;
+    height:85px;
+    background:#ffffff;
     display:flex;
     justify-content:space-between;
+    align-items:center;
+    padding:0 60px;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    display:flex;
     align-items:center;
 }
 
 .logo img{
-    height:45px;
+    height:60px;
+    width:auto;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:35px;
 }
 
 .nav-links a{
-
-    color:white;
-
     text-decoration:none;
-
-    margin-left:25px;
-
-    font-weight:bold;
-
+    color:#222;
+    font-size:18px;
+    font-weight:600;
     transition:.3s;
+    position:relative;
 }
 
 .nav-links a:hover{
-
-    opacity:.8;
+    color:#ff6b00;
 }
 
-/* ================= CONTAINER ================= */
+.nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:0;
+    height:3px;
+    background:#ff6b00;
+    border-radius:5px;
+    transition:.3s;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+/* ================= MAIN ================= */
 
 .container{
-
     width:90%;
-
-    max-width:1000px;
-
-    margin:40px auto;
-
-    flex:1;
+    max-width:750px;
+    margin:60px auto;
 }
 
-.heading{
+.card{
 
+    background:white;
+    border-radius:15px;
+    padding:40px;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
     text-align:center;
 
+}
+
+.success{
+
+    font-size:70px;
+    color:#28a745;
+}
+
+h1{
+
+    margin-top:15px;
+    color:#333;
+}
+
+.subtitle{
+
+    color:#666;
+    margin-top:8px;
     margin-bottom:30px;
 }
 
-.heading h2{
+.details{
 
-    font-size:35px;
-
-    color:#333;
+    text-align:left;
+    margin-top:20px;
 }
 
-.heading p{
-
-    color:#666;
-
-    margin-top:8px;
-}
-
-/* ================= ORDER CARD ================= */
-
-.order-card{
-
-    background:white;
-
-    border-radius:12px;
-
-    padding:25px;
-
-    margin-bottom:20px;
+.row{
 
     display:flex;
-
     justify-content:space-between;
-
-    align-items:center;
-
-    flex-wrap:wrap;
-
-    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    padding:15px 0;
+    border-bottom:1px solid #eee;
 }
 
-.order-info{
+.row:last-child{
 
-    flex:2;
+    border:none;
 }
 
-.order-info h3{
-
-    color:#333;
-
-    margin-bottom:12px;
-}
-
-.order-info p{
-
-    margin:6px 0;
-
-    color:#666;
-}
-
-.order-status{
-
-    text-align:right;
-}
-
-/* ================= STATUS ================= */
-
-.status{
-
-    display:inline-block;
-
-    padding:8px 18px;
-
-    border-radius:20px;
-
-    font-size:14px;
+.label{
 
     font-weight:bold;
+    color:#555;
+}
 
-    margin-bottom:15px;
+.value{
+
+    color:#333;
+}
+
+.amount{
+
+    color:#ff6b00;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.success-text{
+
+    color:#28a745;
+    font-weight:bold;
 }
 
 .pending{
 
-    background:#fff3cd;
-
-    color:#856404;
-}
-
-.delivered{
-
-    background:#d4edda;
-
-    color:#155724;
-}
-
-.cancelled{
-
-    background:#f8d7da;
-
-    color:#721c24;
-}
-
-/* ================= TOTAL ================= */
-
-.total{
-
-    color:#ff6b00;
-
-    font-size:22px;
-
+    color:#ff9800;
     font-weight:bold;
-
-    margin-bottom:15px;
 }
 
-/* ================= BUTTON ================= */
+/* ================= BUTTONS ================= */
+
+.buttons{
+
+    margin-top:35px;
+}
 
 .btn{
 
     display:inline-block;
-
-    background:#ff6b00;
-
-    color:white;
-
+    padding:12px 25px;
     text-decoration:none;
-
-    padding:10px 20px;
-
     border-radius:8px;
-
     font-weight:bold;
-
-    transition:.3s;
+    margin:10px;
 }
 
-.btn:hover{
+.primary{
+
+    background:#ff6b00;
+    color:white;
+}
+
+.primary:hover{
 
     background:#e65c00;
 }
 
-/* ================= EMPTY ================= */
+.secondary{
 
-.empty{
-
-    background:white;
-
-    padding:60px;
-
-    text-align:center;
-
-    border-radius:12px;
-
-    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    background:#444;
+    color:white;
 }
 
-.empty h2{
+.secondary:hover{
 
-    color:#333;
-
-    margin-bottom:10px;
-}
-
-.empty p{
-
-    color:#666;
-
-    margin-bottom:25px;
+    background:#222;
 }
 
 /* ================= FOOTER ================= */
 
 footer{
 
+    margin-top:60px;
     background:#222;
-
     color:white;
-
     text-align:center;
-
     padding:18px;
-}
-
-/* ================= RESPONSIVE ================= */
-
-@media(max-width:768px){
-
-header{
-
-    flex-direction:column;
-
-    gap:15px;
-}
-
-.nav-links{
-
-    display:flex;
-
-    flex-wrap:wrap;
-
-    justify-content:center;
-}
-
-.order-card{
-
-    flex-direction:column;
-
-    align-items:flex-start;
-}
-
-.order-status{
-
-    width:100%;
-
-    text-align:left;
-
-    margin-top:20px;
-}
-
 }
 
 </style>
@@ -315,155 +228,129 @@ header{
 
 <header>
 
-<a href="home" class="logo">
+    <a href="RestaurantServlet" class="logo">
+        <img src="${pageContext.request.contextPath}/images/cravix_logo.png"
+             alt="Cravix Logo">
+    </a>
 
-<img src="${pageContext.request.contextPath}/images/cravix_logo.png"
-alt="Cravix">
-
-</a>
-
-<div class="nav-links">
-
-<a href="home">Home</a>
-
-<a href="collections">Collections</a>
-
-<a href="ProfileServlet">Profile</a>
-
-<a href="ViewCartServlet">Cart</a>
-
-<a href="Logout">Logout</a>
-
-</div>
+    <div class="nav-links">
+        <a href="RestaurantServlet">Home</a>
+        <a href="collections">Collections</a>
+        <a href="ProfileServlet">Profile</a>
+        <a href="ViewCartServlet">Cart</a>
+        <a href="Logout">Logout</a>
+    </div>
 
 </header>
 
 <div class="container">
 
-<div class="heading">
+<div class="card">
 
-<h2>My Orders</h2>
+<div class="success">✔</div>
 
-<p>
+<h1>Order Placed Successfully!</h1>
 
-Total Orders :
-<strong><%= orderList != null ? orderList.size() : 0 %></strong>
-
+<p class="subtitle">
+Thank you for ordering with Cravix.
+Your food is being prepared.
 </p>
 
+<div class="details">
+
+<div class="row">
+<div class="label">Order ID</div>
+<div class="value">${orderId}</div>
 </div>
 
+<div class="row">
+<div class="label">Payment Method</div>
+<div class="value">${paymentMethod}</div>
+</div>
+
+<div class="row">
+<div class="label">Transaction ID</div>
+<div class="value">${transactionId}</div>
+</div>
+
+<div class="row">
+<div class="label">Payment Status</div>
+
+<div class="value">
+
 <%
-if(orderList != null && !orderList.isEmpty()){
+String status=(String)request.getAttribute("paymentStatus");
 
-for(Order order : orderList){
-
-String status = order.getStatus();
-
-String css = "pending";
-
-if("Delivered".equalsIgnoreCase(status)){
-    css="delivered";
-}
-else if("Cancelled".equalsIgnoreCase(status)){
-    css="cancelled";
-}
+if(status!=null && status.equalsIgnoreCase("Success")){
 %>
 
-<div class="order-card">
-
-<div class="order-info">
-
-<h3>
-
-🍽️ Order #<%=order.getOrderId()%>
-
-</h3>
-
-<p>
-
-<strong>Date :</strong>
-
-<%= order.getOrderDate()!=null ?
-order.getOrderDate().toLocalDate() : "-" %>
-
-</p>
-
-<p>
-
-<strong>Payment :</strong>
-
-<%=order.getPaymentMode()%>
-
-</p>
-
-<p>
-
-<strong>Delivery Address :</strong>
-
-<%=order.getDeliveryAddress()!=null ?
-order.getDeliveryAddress() :
-"Not Available"%>
-
-</p>
-
-</div>
-
-<div class="order-status">
-
-<div class="status <%=css%>">
-
-<%=status!=null ? status : "Pending"%>
-
-</div>
-
-<div class="total">
-
-₹ <%=String.format("%.2f",order.getTotalAmount())%>
-
-</div>
-
-<a href="collections" class="btn">
-
-Order Again
-
-</a>
-
-</div>
-
-</div>
+<span class="success-text"><%=status%></span>
 
 <%
-}
-
 }else{
 %>
 
-<div class="empty">
-
-<h2>
-
-🍽️ No Orders Yet
-
-</h2>
-
-<p>
-
-Looks like you haven't placed your first order.
-
-</p>
-
-<a href="collections" class="btn">
-
-Browse Restaurants
-
-</a>
-
-</div>
+<span class="pending"><%=status%></span>
 
 <%
 }
 %>
+
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="label">Final Amount</div>
+
+<div class="amount">
+
+₹ ${finalAmount}
+
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="label">Coins Earned</div>
+
+<div class="value">
+
+${earnedCoins}
+
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="label">Current Coin Balance</div>
+
+<div class="value">
+
+${coinBalance}
+
+</div>
+
+</div>
+
+</div>
+
+<div class="buttons">
+
+<a href="OrderHistoryServlet" class="btn primary">
+View Orders
+</a>
+
+<a href="RestaurantServlet" class="btn secondary">
+Continue Shopping
+</a>
+
+</div>
+
+</div>
 
 </div>
 
@@ -474,5 +361,3 @@ Browse Restaurants
 </footer>
 
 </body>
-
-</html>

@@ -138,7 +138,7 @@ public class PlaceOrderServlet extends HttpServlet {
         Order order = new Order();
 
         order.setUserId(userId);
-        order.setRestaurantId(cartItems.get(0).getRestaurantId());
+        order.setRestaurantName(cartItems.get(0).getRestaurantName());
         order.setTotalAmount(finalTotal);
         order.setStatus("Pending");
         order.setPaymentMode(paymentMode);
@@ -212,7 +212,17 @@ public class PlaceOrderServlet extends HttpServlet {
        
         cartDAO.clearCart(userId);
 
-        response.sendRedirect("OrderHistoryServlet");
-    }
     
+	     request.setAttribute("orderId", "CRV-ORD-" + orderId);
+	     request.setAttribute("earnedCoins", earnedCoins);
+	     request.setAttribute("coinBalance", availableCoins);
+	     request.setAttribute("finalAmount", finalTotal);
+	     request.setAttribute("paymentMethod", paymentMode);
+	     request.setAttribute("transactionId", transactionId);
+	     request.setAttribute("paymentStatus", payment.getPaymentStatus());
+	
+	     request.getRequestDispatcher("/WEB-INF/views/orderConfirmation.jsp")
+	            .forward(request, response);
+    
+}
 }
